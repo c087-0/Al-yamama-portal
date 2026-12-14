@@ -4059,5 +4059,58 @@ $("logoutButton").addEventListener("click",async()=>{
   updateText();
 })();
 </script>
+      <script>
+(function () {
+  const tabs = [
+    "showManagerTickets",
+    "showManagerArchive",
+    "showEmployeeManagement",
+    "showEmployeeRecords"
+  ];
+
+  function updateActiveManagerTab() {
+    const visible = id =>
+      !document.getElementById(id).classList.contains("hidden");
+
+    let active = managerTicketScope === "archive"
+      ? "showManagerArchive"
+      : "showManagerTickets";
+
+    if (visible("employeeRecordsView")) {
+      active = "showEmployeeRecords";
+    } else if (visible("employeeManagementView")) {
+      active = "showEmployeeManagement";
+    }
+
+    tabs.forEach(id => {
+      const button = document.getElementById(id);
+      const selected = id === active;
+
+      if (button.classList.contains("secondary") === selected) {
+        button.classList.toggle("secondary", !selected);
+      }
+
+      if (button.getAttribute("aria-pressed") !== String(selected)) {
+        button.setAttribute("aria-pressed", String(selected));
+      }
+    });
+  }
+
+  const observer = new MutationObserver(updateActiveManagerTab);
+
+  [
+    "employeeManagementView",
+    "employeeRecordsView",
+    ...tabs
+  ].forEach(id => {
+    observer.observe(document.getElementById(id), {
+      attributes: true,
+      attributeFilter: ["class", "aria-pressed"]
+    });
+  });
+
+  updateActiveManagerTab();
+})();
+</script>
 </body>
 </html>
