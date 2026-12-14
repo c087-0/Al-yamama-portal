@@ -1880,7 +1880,10 @@ function translateKnownText(value) {
  
   const match=raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
   const content=match?match[2]:raw;
-  const translated=englishText.get(content)||content;
+  const found=content.match(/^تم العثور على (\d+) معاملة لهذا الموظف\.$/);
+const translated=found
+  ? `${found[1]} ${found[1]==="1"?"submission":"submissions"} found for this employee.`
+  : englishText.get(content)||content;
  
   return (match?.[1]||"")+translated+(match?.[3]||"");
 }
